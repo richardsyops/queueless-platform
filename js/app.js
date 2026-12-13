@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s),root=document.documentElement,themeButton=$
 function setTheme(value){root.dataset.theme=value;themeButton.setAttribute("aria-label",value==="dark"?"Switch to light theme":"Switch to dark theme");themeButton.innerHTML='<i data-lucide="'+(value==="dark"?"sun":"moon")+'"></i>';try{localStorage.setItem("queueless-theme",value)}catch(e){}if(window.lucide)lucide.createIcons()}
 let theme="light";try{theme=localStorage.getItem("queueless-theme")||"light"}catch(e){}setTheme(theme==="dark"?"dark":"light");themeButton.addEventListener("click",()=>setTheme(root.dataset.theme==="light"?"dark":"light"));
 const services=[
-{id:"A",name:"Account & NIN Update",desc:"Personal details, BVN and identity updates.",icon:"contact-round",wait:8,line:3,next:18},
+{id:"A",name:"Account & NIN Update",desc:"Personal details, BVN and identity updates.",icon:"contact-round",wait:8,line:3,next:16},
 {id:"B",name:"Card Pickup",desc:"Collect a new or replacement bank card.",icon:"credit-card",wait:5,line:2,next:31},
 {id:"C",name:"Teller & Cash",desc:"Deposits, withdrawals and cash services.",icon:"banknote",wait:14,line:6,next:42},
 {id:"D",name:"Customer Support",desc:"Talk to a team member about your account.",icon:"headset",wait:10,line:4,next:12}
