@@ -1,14 +1,14 @@
-QueueLess is an independent virtual ticket and service kiosk prototype built with HTML, CSS and vanilla JavaScript.
+QueueLess is a consumer-facing virtual queue ticket prototype built with HTML, CSS and vanilla JavaScript.
 
 ## Run
-Open `index.html`, or run `python3 -m http.server 8000` from the project folder. The Lab Switcher routes back to the December Projects Hub locally and on GitHub Pages; adjust `LAB_CONFIG` at the top of `js/app.js` if hosting paths change.
+Open `index.html`, or run `python3 -m http.server 8000` from this folder.
 
-## Features
-- Four service selectors with illustrative wait estimates and queue sizes.
-- Join a virtual queue, view a tactile ticket, track people ahead and watch a 45-second simulated countdown.
-- Queue position advances automatically in the demo; manual next-call and leave-queue controls are also available.
-- Kiosk now-serving display and completed-ticket counter update with the simulation.
-- Persistent light/dark theme, responsive layout, custom ticket SVG favicon, keyboard focus states and reduced-motion support.
+## Experience
+- Focused single-column shell with branch selector, theme toggle and December Lab link.
+- Wallet-inspired ticket pass with large queue number, people-ahead estimate, wait time, animated progress, perforated tear line, barcode graphic and ticket controls.
+- Service selection list for Account & NIN Update, Card Pickup, Teller & Cash and Customer Support.
+- Simulated timed queue movement plus manual next-call and leave-queue controls.
+- Warm daylight default, neutral charcoal dark mode, responsive layout, keyboard focus states, reduced-motion support and a custom ticket SVG favicon.
 
 ## Data boundary
-Tickets, countdowns, wait estimates and calls are simulated in the current browser. This prototype is not connected to a real kiosk, service desk or live queue system.
+Queue numbers, wait estimates, ticket calls and service counts are simulated in this browser. The prototype is not connected to a real branch, bank, kiosk or queue-management backend.
