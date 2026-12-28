@@ -17,10 +17,10 @@ const sampleHistory=[{number:"B-014",service:"Registration & Records",serviceId:
 const defaultState=()=>({ticket:{...sampleTicket},branch:BRANCHES[0],history:sampleHistory.map(item=>({...item}))});
 function validTicket(ticket){
  if(!ticket||typeof ticket!=="object"||Array.isArray(ticket)||!services.some(service=>service.id===ticket.service))return false;
- return typeof ticket.number==="string"&&new RegExp("^"+ticket.service+"-\\d{3}$").test(ticket.number)&&Number.isInteger(ticket.position)&&ticket.position>=0&&Number.isInteger(ticket.startPosition)&&ticket.startPosition>0&&ticket.position<=ticket.startPosition&&Number.isInteger(ticket.waitEach)&&ticket.waitEach>0&&BRANCHES.includes(ticket.branch)&&(ticket.status===undefined||ticket.status==="Completed");
+ return typeof ticket.number==="string"&&new RegExp("^"+ticket.service+"-[0-9]{3}$").test(ticket.number)&&Number.isInteger(ticket.position)&&ticket.position>=0&&Number.isInteger(ticket.startPosition)&&ticket.startPosition>0&&ticket.position<=ticket.startPosition&&Number.isInteger(ticket.waitEach)&&ticket.waitEach>0&&BRANCHES.includes(ticket.branch)&&(ticket.status===undefined||ticket.status==="Completed");
 }
 function validVisit(visit){
- return !!visit&&typeof visit==="object"&&!Array.isArray(visit)&&typeof visit.number==="string"&&/^[A-D]-\\d{3}$/.test(visit.number)&&services.some(service=>service.id===visit.serviceId)&&typeof visit.service==="string"&&BRANCHES.includes(visit.branch)&&typeof visit.date==="string"&&!Number.isNaN(Date.parse(visit.date))&&["Completed","Left queue"].includes(visit.status);
+ return !!visit&&typeof visit==="object"&&!Array.isArray(visit)&&typeof visit.number==="string"&&/^[A-D]-[0-9]{3}$/.test(visit.number)&&services.some(service=>service.id===visit.serviceId)&&typeof visit.service==="string"&&BRANCHES.includes(visit.branch)&&typeof visit.date==="string"&&!Number.isNaN(Date.parse(visit.date))&&["Completed","Left queue"].includes(visit.status);
 }
 function normalizeState(saved){
  const base=defaultState();
