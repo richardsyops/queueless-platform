@@ -10,7 +10,28 @@ const services=[
 {id:"C",name:"Payments & Collections",desc:"Payments, receipts and collection services.",icon:"wallet",wait:14,line:6,next:42},
 {id:"D",name:"Customer Support",desc:"Speak with a staff member about your request.",icon:"headset",wait:10,line:4,next:12}
 ];
-const KEY="queueless-ogb-v3";const sampleTicket={service:"A",number:"A-019",position:3,startPosition:3,waitEach:3,branch:"LAUTECH Teaching Hospital (OPD)"};let state={ticket:sampleTicket,branch:"LAUTECH Teaching Hospital (OPD)",history:[{number:"B-014",service:"Registration & Records",serviceId:"B",branch:"Ogbomoso North Secretariat",date:"2026-12-10T10:20:00.000Z",status:"Completed"},{number:"C-031",service:"Payments & Collections",serviceId:"C",branch:"Taki Commercial Bank Branch",date:"2026-12-06T09:10:00.000Z",status:"Left queue"},{number:"A-008",service:"General Enquiries",serviceId:"A",branch:"LAUTECH Teaching Hospital (OPD)",date:"2026-11-29T11:45:00.000Z",status:"Completed"}]};try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")state={...state,...saved,history:Array.isArray(saved.history)?saved.history:state.history}}catch(e){}
+const KEY="queueless-ogb-v3";
+const BRANCHES=["LAUTECH Teaching Hospital (OPD)","Ogbomoso North Secretariat","Taki Commercial Bank Branch","Under G Service Hub"];
+const sampleTicket={service:"A",number:"A-019",position:3,startPosition:3,waitEach:3,branch:BRANCHES[0]};
+const sampleHistory=[{number:"B-014",service:"Registration & Records",serviceId:"B",branch:BRANCHES[1],date:"2026-12-10T10:20:00.000Z",status:"Completed"},{number:"C-031",service:"Payments & Collections",serviceId:"C",branch:BRANCHES[2],date:"2026-12-06T09:10:00.000Z",status:"Left queue"},{number:"A-008",service:"General Enquiries",serviceId:"A",branch:BRANCHES[0],date:"2026-11-29T11:45:00.000Z",status:"Completed"}];
+const defaultState=()=>({ticket:{...sampleTicket},branch:BRANCHES[0],history:sampleHistory.map(item=>({...item}))});
+function validTicket(ticket){
+ if(!ticket||typeof ticket!=="object"||Array.isArray(ticket)||!services.some(service=>service.id===ticket.service))return false;
+ return typeof ticket.number==="string"&&new RegExp("^"+ticket.service+"-\\d{3}$").test(ticket.number)&&Number.isInteger(ticket.position)&&ticket.position>=0&&Number.isInteger(ticket.startPosition)&&ticket.startPosition>0&&ticket.position<=ticket.startPosition&&Number.isInteger(ticket.waitEach)&&ticket.waitEach>0&&BRANCHES.includes(ticket.branch)&&(ticket.status===undefined||ticket.status==="Completed");
+}
+function validVisit(visit){
+ return !!visit&&typeof visit==="object"&&!Array.isArray(visit)&&typeof visit.number==="string"&&/^[A-D]-\\d{3}$/.test(visit.number)&&services.some(service=>service.id===visit.serviceId)&&typeof visit.service==="string"&&BRANCHES.includes(visit.branch)&&typeof visit.date==="string"&&!Number.isNaN(Date.parse(visit.date))&&["Completed","Left queue"].includes(visit.status);
+}
+function normalizeState(saved){
+ const base=defaultState();
+ if(!saved||typeof saved!=="object"||Array.isArray(saved))return base;
+ base.branch=BRANCHES.includes(saved.branch)?saved.branch:base.branch;
+ base.ticket=saved.ticket===null?null:validTicket(saved.ticket)?{...saved.ticket,branch:BRANCHES.includes(saved.ticket.branch)?saved.ticket.branch:base.branch}:null;
+ base.history=Array.isArray(saved.history)?saved.history.filter(validVisit).slice(0,30):base.history;
+ return base;
+}
+let state=defaultState();
+try{state=normalizeState(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){state=defaultState()}
 let countdown=45,timer=null,toastTimer;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){notify("Browser storage is unavailable.")}}
 function notify(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
